@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Départage Ping</title>
+
+<style>
+body {font-family: Arial; text-align:center; background:#f4f4f4;}
+table {border-collapse: collapse; margin:auto;}
+td,th {border:1px solid #ccc; padding:6px;}
+input {width:40px; text-align:center;}
+button {margin-top:15px; padding:10px; font-size:16px;}
+</style>
+
+</head>
+
+<body>
+
+<h2>🏓 Départage NIV1</h2>
+
+<table>
+
+<tr>
+<th></th>
+<th>J1</th><th>J2</th><th>J3</th><th>J4</th><th>J5</th>
+</tr>
+
+<tr><td>J1</td>
+<td></td>
+<td><input id=g_1_2>/<input id=p_1_2></td>
+<td><input id=g_1_3>/<input id=p_1_3></td>
+<td><input id=g_1_4>/<input id=p_1_4></td>
+<td><input id=g_1_5>/<input id=p_1_5></td>
+</tr>
+
+<tr><td>J2</td>
+<td><input id=g_2_1>/<input id=p_2_1></td>
+<td></td>
+<td><input id=g_2_3>/<input id=p_2_3></td>
+<td><input id=g_2_4>/<input id=p_2_4></td>
+<td><input id=g_2_5>/<input id=p_2_5></td>
+</tr>
+
+<tr><td>J3</td>
+<td><input id=g_3_1>/<input id=p_3_1></td>
+<td><input id=g_3_2>/<input id=p_3_2></td>
+<td></td>
+<td><input id=g_3_4>/<input id=p_3_4></td>
+<td><input id=g_3_5>/<input id=p_3_5></td>
+</tr>
+
+<tr><td>J4</td>
+<td><input id=g_4_1>/<input id=p_4_1></td>
+<td><input id=g_4_2>/<input id=p_4_2></td>
+<td><input id=g_4_3>/<input id=p_4_3></td>
+<td></td>
+<td><input id=g_4_5>/<input id=p_4_5></td>
+</tr>
+
+<tr><td>J5</td>
+<td><input id=g_5_1>/<input id=p_5_1></td>
+<td><input id=g_5_2>/<input id=p_5_2></td>
+<td><input id=g_5_3>/<input id=p_5_3></td>
+<td><input id=g_5_4>/<input id=p_5_4></td>
+<td></td>
+</tr>
+
+</table>
+
+<button onclick="calc()">⚡ Calculer</button>
+
+<h3 id="res"></h3>
+
+<script>
+function val(id){
+  let e=document.getElementById(id);
+  return e && e.value ? parseInt(e.value) : 0;
+}
+
+function calc(){
+
+let joueurs=[];
+
+for(let j=1;j<=5;j++){
+
+let G=0,P=0;
+
+for(let i=1;i<=5;i++){
+if(i==j) continue;
+
+G+=val("g_"+i+"_"+j);
+P+=val("p_"+i+"_"+j);
+}
+
+let Q = P ? (G/P) : G;
+
+joueurs.push({n:"J"+j,G,Q});
+}
+
+joueurs.sort((a,b)=> b.G-a.G || b.Q-a.Q);
+
+let txt="Classement :<br>";
+joueurs.forEach((x,i)=>{
+txt+=(i+1)+" - "+x.n+" (Q="+x.Q.toFixed(2)+")<br>";
+});
+
+document.getElementById("res").innerHTML=txt;
+}
+</script>
+
+</body>
+</html>
